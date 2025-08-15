@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color Match — Fun Edition (v3)</title>
+  <meta name="theme-color" content="#0a0d1a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    if ('serviceWorker' in navigator) {
+      addEventListener('load', () => navigator.serviceWorker.register('service-worker.js'));
+    }
+  </script>
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div id="glow"></div>
+
+  <div id="app">
+    <header class="site-header">
+      <div class="brand">
+        <div class="logo">🎈</div>
+        <div class="titles">
+          <h1>Color Match</h1>
+          <p class="subtitle">Fun Edition</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button id="btnMute" title="صوت">🔊</button>
+        <button id="btnInstall" hidden>تثبيت</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Main Menu -->
+      <section id="menu" class="panel menu">
+        <div class="hero">
+          <div class="bubbles" aria-hidden="true"></div>
+          <h2>جاهز للتحدّي؟</h2>
+          <p>طابق اسم اللون مع لونه الحقيقي قبل ما يكمّل الوقت!</p>
+        </div>
+
+        <div class="grid2">
+          <div class="card soft">
+            <h3>الإعدادات</h3>
+            <div class="row">
+              <label>المدّة</label>
+              <select id="duration">
+                <option value="30">30 ثانية</option>
+                <option value="45">45 ثانية</option>
+                <option value="60" selected>60 ثانية</option>
+              </select>
+            </div>
+            <div class="row">
+              <label>الصعوبة</label>
+              <select id="difficulty">
+                <option value="easy">سهل</option>
+                <option value="normal" selected>عادي</option>
+                <option value="hard">صعب</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card soft">
+            <h3>طريقة اللعب</h3>
+            <ul class="howto">
+              <li>👈 يسار: <b>غير مطابق</b></li>
+              <li>👉 يمين: <b>مطابق</b></li>
+              <li>⌨️ الأسهم أو Enter/Space</li>
+              <li>📱 لمسة يمين/يسار على الشاشة</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cta">
+          <button id="btnStart" class="primary big">🚀 ابدأ اللعب</button>
+        </div>
+      </section>
+
+      <!-- Game View -->
+      <section id="game" class="hidden">
+        <div class="hud">
+          <div>المستوى: <b id="level">1</b></div>
+          <div>الوقت: <b id="time">0</b>s</div>
+          <div>النقاط: <b id="score">0</b></div>
+          <div>أفضل نتيجة: <b id="best">0</b></div>
+        </div>
+
+        <div class="card playcard">
+          <div id="promptWord" class="gradient-text">BLUE</div>
+          <div id="colorBox"></div>
+
+          <div class="actions">
+            <button id="btnNo" class="pill">❌ غير مطابق</button>
+            <button id="btnYes" class="pill primary">✅ مطابق</button>
+          </div>
+
+          <div id="combo" class="combo hidden"></div>
+        </div>
+
+        <div class="row center">
+          <button id="btnPause">⏸️ إيقاف مؤقت</button>
+          <button id="btnMenu">🏠 قائمة</button>
+        </div>
+      </section>
+
+      <dialog id="gameover">
+        <h3>🎉 أحسنت!</h3>
+        <p id="summary"></p>
+        <div class="row center">
+          <button id="btnRestart" class="primary">ألعب مرة أخرى</button>
+          <button id="btnClose">إغلاق</button>
+        </div>
+      </dialog>
+    </main>
+
+    <footer>
+      <small>v3 — ثيم ملون، خلفية متحركة، قائمة احترافية، مؤثرات وأصوات للأطفال</small>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
